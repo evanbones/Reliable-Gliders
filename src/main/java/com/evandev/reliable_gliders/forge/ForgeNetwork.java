@@ -27,7 +27,7 @@ public class ForgeNetwork {
                 .consumerMainThread((payload, context) -> {
                     ServerPlayer player = context.get().getSender();
                     if (player != null) {
-                        GlidingState.setGliding(player, payload.isGliding());
+                        GlidingState.receiveClientState(player, payload.isGliding());
                     }
                 })
                 .add();

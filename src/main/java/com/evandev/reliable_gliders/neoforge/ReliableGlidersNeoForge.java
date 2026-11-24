@@ -59,7 +59,7 @@ public class ReliableGlidersNeoForge {
         registrar.playToServer(
                 SetGliderStatePayload.TYPE,
                 SetGliderStatePayload.STREAM_CODEC,
-                (payload, context) -> context.enqueueWork(() -> GlidingState.setGliding(context.player(), payload.isGliding()))
+                (payload, context) -> context.enqueueWork(() -> GlidingState.receiveClientState(context.player(), payload.isGliding()))
         );
 
         registrar.playToServer(

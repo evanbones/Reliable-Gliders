@@ -16,6 +16,7 @@ public class GlidingState {
 
     private static final Map<Player, Boolean> GLIDING_PLAYERS = Collections.synchronizedMap(new WeakHashMap<>());
     private static final Map<Player, Boolean> KEY_BOUND_PLAYERS = Collections.synchronizedMap(new WeakHashMap<>());
+    private static final Map<Player, Boolean> CLIENT_GLIDING_PLAYERS = Collections.synchronizedMap(new WeakHashMap<>());
 
     public static void setGliding(Player player, boolean gliding) {
         if (gliding) {
@@ -27,6 +28,19 @@ public class GlidingState {
 
     public static boolean wasGliding(Player player) {
         return GLIDING_PLAYERS.getOrDefault(player, false);
+    }
+
+    public static void receiveClientState(Player player, boolean gliding) {
+        setGliding(player, gliding);
+        if (gliding) {
+            CLIENT_GLIDING_PLAYERS.put(player, true);
+        } else {
+            CLIENT_GLIDING_PLAYERS.remove(player);
+        }
+    }
+
+    private static boolean clientReportsGliding(Player player) {
+        return !player.level().isClientSide() && CLIENT_GLIDING_PLAYERS.getOrDefault(player, false);
     }
 
     public static void setKeyBound(Player player, boolean bound) {
@@ -67,6 +81,11 @@ public class GlidingState {
                 setGliding(player, false);
             }
             return false;
+        }
+
+        if (clientReportsGliding(player)) {
+            setGliding(player, true);
+            return true;
         }
 
         if (isKeyBound(player)) {

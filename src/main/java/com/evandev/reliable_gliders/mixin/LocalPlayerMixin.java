@@ -1,6 +1,7 @@
 package com.evandev.reliable_gliders.mixin;
 
 import com.evandev.reliable_gliders.api.GlidingState;
+import com.evandev.reliable_gliders.client.ClientNetworking;
 import com.evandev.reliable_gliders.client.GliderSoundInstance;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
@@ -26,6 +27,7 @@ public class LocalPlayerMixin {
         }
 
         this.reliableGliders$playGliderSound = isCurrentlyGliding;
+        ClientNetworking.sendGliderState(isCurrentlyGliding);
 
         if (isCurrentlyGliding) {
             Minecraft.getInstance().getSoundManager().play(new GliderSoundInstance(player));

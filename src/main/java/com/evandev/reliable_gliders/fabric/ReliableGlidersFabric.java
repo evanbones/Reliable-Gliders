@@ -47,13 +47,13 @@ public class ReliableGlidersFabric implements ModInitializer {
 
         //? if >=1.21 {
         ServerPlayNetworking.registerGlobalReceiver(SetGliderStatePayload.TYPE, (payload, context) ->
-                context.player().level().getServer().execute(() -> GlidingState.setGliding(context.player(), payload.isGliding())));
+                context.player().level().getServer().execute(() -> GlidingState.receiveClientState(context.player(), payload.isGliding())));
         ServerPlayNetworking.registerGlobalReceiver(SyncGliderSettingsPayload.TYPE, (payload, context) ->
                 context.player().level().getServer().execute(() -> GlidingState.setKeyBound(context.player(), payload.isKeyBound())));
         //?} else {
         /^ServerPlayNetworking.registerGlobalReceiver(SetGliderStatePayload.ID, (server, player, handler, buf, responseSender) -> {
             SetGliderStatePayload payload = SetGliderStatePayload.read(buf);
-            server.execute(() -> GlidingState.setGliding(player, payload.isGliding()));
+            server.execute(() -> GlidingState.receiveClientState(player, payload.isGliding()));
         });
         ServerPlayNetworking.registerGlobalReceiver(SyncGliderSettingsPayload.ID, (server, player, handler, buf, responseSender) -> {
             SyncGliderSettingsPayload payload = SyncGliderSettingsPayload.read(buf);
