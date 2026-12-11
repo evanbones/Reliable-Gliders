@@ -16,7 +16,8 @@
     "ItemInHandRendererMixin",
     "ItemModelResolverMixin",
     "LocalPlayerMixin",
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "MultiPlayerGameModeMixin"
   ],
   "server": [],
   "injectors": {

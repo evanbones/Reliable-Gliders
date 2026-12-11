@@ -3,6 +3,7 @@ package com.evandev.reliable_gliders.mixin;
 //? if >=26.1 {
 /*import com.evandev.reliable_gliders.Constants;
 import com.evandev.reliable_gliders.api.GlidingState;
+import com.evandev.reliable_gliders.item.GliderItem;
 import com.evandev.reliable_gliders.registry.ModItems;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -28,7 +29,7 @@ public class ItemModelResolverMixin {
             ItemStackRenderState output, ItemStack item, ItemDisplayContext displayContext,
             @Nullable Level level, @Nullable ItemOwner owner, int seed, CallbackInfo ci
     ) {
-        if (owner instanceof Player player && GlidingState.isGliding(player)) {
+        if (item.getItem() instanceof GliderItem && owner instanceof Player player && GlidingState.isGliding(player)) {
             boolean isHand = displayContext == ItemDisplayContext.THIRD_PERSON_RIGHT_HAND ||
                     displayContext == ItemDisplayContext.THIRD_PERSON_LEFT_HAND ||
                     displayContext == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND ||

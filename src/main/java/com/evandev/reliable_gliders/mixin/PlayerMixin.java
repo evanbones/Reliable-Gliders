@@ -5,11 +5,11 @@ import com.evandev.reliable_gliders.config.ModConfig;
 import com.evandev.reliable_gliders.item.GliderItem;
 import com.evandev.reliable_gliders.platform.Services;
 import com.evandev.reliable_gliders.registry.ModItems;
-import com.evandev.reliable_gliders.registry.ModTags;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
@@ -31,7 +31,7 @@ public class PlayerMixin {
         boolean wasGliding = GlidingState.wasGliding(player);
 
         if (isGliding) {
-            if (player.isUsingItem() && !player.getUseItem().is(ModTags.Items.GLIDER_USABLE_ITEMS)) {
+            if (player.isUsingItem() && !GlidingState.canUseHand(player, player.getUsedItemHand())) {
                 player.stopUsingItem();
             }
 
@@ -109,7 +109,7 @@ public class PlayerMixin {
     @Inject(method = "attack", at = @At("HEAD"), cancellable = true)
     private void reliableGliders$preventAttacking(Entity target, CallbackInfo ci) {
         Player player = (Player) (Object) this;
-        if (GlidingState.isGliding(player) && !player.getMainHandItem().is(ModTags.Items.GLIDER_USABLE_ITEMS)) {
+        if (!GlidingState.canUseHand(player, InteractionHand.MAIN_HAND)) {
             ci.cancel();
         }
     }

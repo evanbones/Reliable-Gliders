@@ -14,8 +14,11 @@
     "ItemInHandLayerMixin",
     "ItemInHandRendererMixin",
     "ItemRendererMixin",
+    "LivingEntityRendererMixin",
     "LocalPlayerMixin",
-    "MinecraftMixin"
+    "MinecraftMixin",
+    "MultiPlayerGameModeMixin",
+    "NeaOffhandHidingMixin"
   ],
   "server": [],
   "injectors": {

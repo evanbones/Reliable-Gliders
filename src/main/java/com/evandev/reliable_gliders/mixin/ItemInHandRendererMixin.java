@@ -24,9 +24,6 @@ import net.minecraft.client.renderer.ItemInHandRenderer;
 import net.minecraft.client.renderer.MultiBufferSource;
 //?}
 
-/**
- * Shows the glider in first person while gliding with it in an accessory or armor slot
- */
 //? if >=26.3 {
 /*@Mixin(FirstPersonHandsAndItems.class)
 *///?} else {
@@ -67,8 +64,15 @@ public class ItemInHandRendererMixin {
                 this.reliableGliders$storedOff = this.offHandItem;
 
                 ItemStack gliderStack = GlidingState.getGliderStack(player);
-                this.mainHandItem = gliderStack.isEmpty() ? new ItemStack(ModItems.GLIDER) : gliderStack;
-                this.offHandItem = ItemStack.EMPTY;
+                if (gliderStack.isEmpty()) {
+                    gliderStack = new ItemStack(ModItems.GLIDER);
+                }
+                if (this.mainHandItem.isEmpty()) {
+                    this.mainHandItem = gliderStack;
+                    this.offHandItem = ItemStack.EMPTY;
+                } else {
+                    this.offHandItem = gliderStack;
+                }
                 this.reliableGliders$modified = true;
             }
         }

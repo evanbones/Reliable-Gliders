@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.entity.player.AvatarRenderer;
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Avatar;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
@@ -25,9 +26,13 @@ public class AvatarRendererMixin {
     @Inject(method = "extractRenderState(Lnet/minecraft/world/entity/Avatar;Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;F)V", at = @At("RETURN"))
     private void reliableGliders$extractGliding(Avatar entity, AvatarRenderState state, float partialTicks, CallbackInfo ci) {
         if (entity instanceof Player player) {
-            ((GliderStateAccess) state).reliableGliders$setGliding(GlidingState.isGliding(player));
+            GliderStateAccess access = (GliderStateAccess) state;
+            boolean gliding = GlidingState.isGliding(player);
+            access.reliableGliders$setGliding(gliding);
 
-            if (GlidingState.isGliding(player)) {
+            if (gliding) {
+                access.reliableGliders$setGripArm(GlidingState.getGripArm(player));
+                access.reliableGliders$setTwoHanded(GlidingState.isTwoHanded(player));
                 boolean holdingGlider = player.getMainHandItem().is(ModItems.GLIDER) || player.getOffhandItem().is(ModItems.GLIDER);
 
                 if (!holdingGlider) {
@@ -36,12 +41,18 @@ public class AvatarRendererMixin {
                         gliderStack = new ItemStack(ModItems.GLIDER);
                     }
 
+                    boolean mainHandEmpty = player.getMainHandItem().isEmpty();
+                    HumanoidArm arm = mainHandEmpty ? state.mainArm : state.mainArm.getOpposite();
+                    if (mainHandEmpty) {
+                        (arm == HumanoidArm.RIGHT ? state.leftHandItemState : state.rightHandItemState).clear();
+                    }
+
                     ResourceLocation modelId = Constants.id("glider_active");
                     Minecraft.getInstance().getModelManager().getItemModel(modelId).update(
-                            state.rightHandItemState,
+                            arm == HumanoidArm.RIGHT ? state.rightHandItemState : state.leftHandItemState,
                             gliderStack,
                             Minecraft.getInstance().getItemModelResolver(),
-                            ItemDisplayContext.THIRD_PERSON_RIGHT_HAND,
+                            arm == HumanoidArm.RIGHT ? ItemDisplayContext.THIRD_PERSON_RIGHT_HAND : ItemDisplayContext.THIRD_PERSON_LEFT_HAND,
                             player.level() instanceof ClientLevel cl ? cl : null,
                             player,
                             0

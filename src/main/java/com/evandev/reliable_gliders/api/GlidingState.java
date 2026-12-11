@@ -3,6 +3,9 @@ package com.evandev.reliable_gliders.api;
 import com.evandev.reliable_gliders.config.ModConfig;
 import com.evandev.reliable_gliders.item.GliderItem;
 import com.evandev.reliable_gliders.platform.Services;
+import com.evandev.reliable_gliders.registry.ModTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.entity.HumanoidArm;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -66,6 +69,24 @@ public class GlidingState {
             return player.getItemBySlot(EquipmentSlot.CHEST);
         }
         return Services.PLATFORM.getGliderStackInAccessorySlot(player);
+    }
+
+    public static InteractionHand getGripHand(Player player) {
+        return player.getMainHandItem().getItem() instanceof GliderItem ? InteractionHand.MAIN_HAND : InteractionHand.OFF_HAND;
+    }
+
+    public static HumanoidArm getGripArm(Player player) {
+        HumanoidArm mainArm = player.getMainArm();
+        return getGripHand(player) == InteractionHand.MAIN_HAND ? mainArm : mainArm.getOpposite();
+    }
+
+    public static boolean isTwoHanded(Player player) {
+        InteractionHand free = getGripHand(player) == InteractionHand.MAIN_HAND ? InteractionHand.OFF_HAND : InteractionHand.MAIN_HAND;
+        return player.getItemInHand(free).isEmpty();
+    }
+
+    public static boolean canUseHand(Player player, InteractionHand hand) {
+        return !isGliding(player) || hand != getGripHand(player) || player.getItemInHand(hand).is(ModTags.Items.GLIDER_USABLE_ITEMS);
     }
 
     public static boolean isGliding(Player player) {
