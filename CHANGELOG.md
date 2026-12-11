@@ -12,6 +12,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Gliders only take one hand while gliding: the other hand can use items, attack and mine.
 - A worn glider is held in the offhand while the main hand holds something.
 
+### Fixed
+
+- The glider disappearing in third person while holding a bow or crossbow with Not Enough Animations installed.
+- Other animation mods pulling the gliding arm down.
+
 ## [2.1.1] - 2026-11-23
 
 ### Fixed
