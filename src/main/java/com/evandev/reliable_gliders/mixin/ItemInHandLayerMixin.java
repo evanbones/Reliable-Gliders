@@ -2,6 +2,7 @@ package com.evandev.reliable_gliders.mixin;
 
 //? if <26.1 {
 import com.evandev.reliable_gliders.api.GlidingState;
+import com.evandev.reliable_gliders.client.HeldGliderRender;
 import com.evandev.reliable_gliders.registry.ModItems;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
@@ -19,6 +20,7 @@ public class ItemInHandLayerMixin {
     @WrapOperation(method = "render*", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getMainHandItem()Lnet/minecraft/world/item/ItemStack;"))
     private ItemStack reliableGliders$injectMainHand(LivingEntity instance, Operation<ItemStack> original) {
         ItemStack stack = original.call(instance);
+        HeldGliderRender.active = instance instanceof Player player && GlidingState.isGliding(player);
         if (instance instanceof Player player && GlidingState.isGliding(player) && !reliableGliders$holdingGlider(player) && stack.isEmpty()) {
             return reliableGliders$wornGlider(player);
         }
