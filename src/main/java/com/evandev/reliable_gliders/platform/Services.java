@@ -51,6 +51,10 @@ public class Services {
     }
 
     public ItemStack getGliderStackInAccessorySlot(Player player) {
+        return player instanceof AccessoryGliderHolder holder ? holder.reliableGliders$accessoryGlider() : findGliderInAccessorySlot(player);
+    }
+
+    public ItemStack findGliderInAccessorySlot(Player player) {
         //? if fabric && <26.1 {
         /*if (isModLoaded("trinkets")) {
             ItemStack stack = TrinketsCompat.getGlider(player);

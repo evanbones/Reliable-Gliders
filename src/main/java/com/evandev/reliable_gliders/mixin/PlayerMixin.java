@@ -3,6 +3,7 @@ package com.evandev.reliable_gliders.mixin;
 import com.evandev.reliable_gliders.api.GlidingState;
 import com.evandev.reliable_gliders.config.ModConfig;
 import com.evandev.reliable_gliders.item.GliderItem;
+import com.evandev.reliable_gliders.platform.AccessoryGliderHolder;
 import com.evandev.reliable_gliders.platform.Services;
 import com.evandev.reliable_gliders.registry.ModItems;
 import net.minecraft.server.level.ServerPlayer;
@@ -22,7 +23,23 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 @Mixin(Player.class)
-public class PlayerMixin {
+public class PlayerMixin implements AccessoryGliderHolder {
+
+    @Unique
+    private ItemStack reliableGliders$accessoryGlider = ItemStack.EMPTY;
+
+    @Unique
+    private int reliableGliders$accessoryGliderTick = Integer.MIN_VALUE;
+
+    @Override
+    public ItemStack reliableGliders$accessoryGlider() {
+        Player player = (Player) (Object) this;
+        if (reliableGliders$accessoryGliderTick != player.tickCount) {
+            reliableGliders$accessoryGlider = Services.PLATFORM.findGliderInAccessorySlot(player);
+            reliableGliders$accessoryGliderTick = player.tickCount;
+        }
+        return reliableGliders$accessoryGlider;
+    }
 
     @Inject(method = "tick", at = @At("TAIL"))
     private void reliableGliders$tickGliderPhysics(CallbackInfo ci) {
