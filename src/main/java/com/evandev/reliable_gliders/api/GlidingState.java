@@ -86,7 +86,8 @@ public class GlidingState {
     }
 
     public static boolean canUseHand(Player player, InteractionHand hand) {
-        return !isGliding(player) || hand != getGripHand(player) || player.getItemInHand(hand).is(ModTags.Items.GLIDER_USABLE_ITEMS);
+        if (!isGliding(player) || player.getItemInHand(hand).is(ModTags.Items.GLIDER_USABLE_ITEMS)) return true;
+        return hand != getGripHand(player) && !isTwoHanded(player);
     }
 
     public static boolean isGliding(Player player) {
